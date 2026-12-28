@@ -212,8 +212,10 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 #ls .s:hover{background:#0b3d91}
 #ls .s:active{background:#1256c4}
 #ls .s:focus-visible{outline:3px solid #38bdf8;outline-offset:-3px}
-#ls .s span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;font-weight:800;text-shadow:0 1px 2px #0009}
+#ls .s span{font-size:17px;font-weight:800;line-height:1.22;text-shadow:0 1px 2px #0009}
+#ls .s .ls-artist{font-weight:600;color:#93c9f5}
 #ls .s::after{content:"›";flex:none;color:#7cc4ff;font-size:24px;font-weight:800;line-height:1}
+@media(max-width:480px){#ls .s span{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){#ls .s{transition:none}}
 #lsBar{flex:none;width:16px;border:1px solid #2f6fb8;border-radius:999px;background:#081f3d;position:relative;touch-action:none;cursor:pointer}
 #lsBar[hidden]{display:none}
@@ -233,6 +235,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 #ls.fav-mode .s:focus-visible{outline-color:#fbbf24}
 #ls.fav-mode .s::after{color:#fdba74}
 #ls.fav-mode .s .fav-star{color:#fde68a}
+#ls.fav-mode .s .ls-artist{color:#fed7aa}
 #ls.fav-mode + #lsBar{border-color:#ea580c;background:#431407}
 #ls.fav-mode + #lsBar #lsThumb{background:#fb923c}
 #ls.fav-mode + #lsBar:hover #lsThumb,#ls.fav-mode + #lsBar:active #lsThumb{background:#f97316}
@@ -670,7 +673,7 @@ updateFavFilterBtn();
 const LS_BATCH=5;
 let lsResults=[],lsShown=0;
 function lsAppend(){const ls=$('ls'),more=$('lsMore');
- lsResults.slice(lsShown,lsShown+LS_BATCH).forEach(s=>{const b=document.createElement('button');b.className='s';const f=isFav(s);b.innerHTML=`<span>${esc(s.t)}</span>`+(f?'<span class="fav-star" aria-hidden="true">★</span>':'');if(f)b.setAttribute('aria-label',s.t+' (favorita)');b.onclick=()=>open_(s);if(more)ls.insertBefore(b,more);else ls.append(b);lsShown++});
+ lsResults.slice(lsShown,lsShown+LS_BATCH).forEach(s=>{const b=document.createElement('button');b.className='s';const f=isFav(s);b.innerHTML=`<span>${esc(s.t)} - <span class="ls-artist">${esc(s.a)}</span></span>`+(f?'<span class="fav-star" aria-hidden="true">★</span>':'');if(f)b.setAttribute('aria-label',s.t+' - '+s.a+' (favorita)');b.onclick=()=>open_(s);if(more)ls.insertBefore(b,more);else ls.append(b);lsShown++});
  if(more&&lsShown>=lsResults.length)more.remove();
  requestAnimationFrame(updateLsBar)}
 function list(){const q=norm($('q').value),r=D.s.filter(s=>norm(s.t+' '+s.a).includes(q)&&(!tom||s.k==tom)&&(!nivel||s.c.length==nivel)&&(!favOnly||isFav(s))&&(!quadSel||(segueQuadradinho(s)&&(quadSel=='*'||s.k==quadSel)))).sort((a,b)=>a.t.localeCompare(b.t,'pt-BR',{sensitivity:'base'}));
